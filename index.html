@@ -1,0 +1,597 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tailscout. Cards — Gains made for spending</title>
+<meta name="description" content="Scout Solana tokens live, sweep the tail of every win, spend by card."><meta property="og:title" content="tailscout. Cards — Gains made for spending"><meta property="og:description" content="Live Solana token scores, sweep rules and a card for the tail of every win."><meta property="og:type" content="website"><meta property="og:image" content="https://tailscout-cards.vercel.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://tailscout-cards.vercel.app/assets/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23070907%27/%3E%3Ctext x=%2712%27 y=%2744%27 font-family=%27Arial%27 font-size=%2738%27 font-weight=%27800%27 fill=%27white%27%3Et%3C/text%3E%3Ccircle cx=%2747%27 cy=%2741%27 r=%276%27 fill=%27%2300e676%27/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+:root{--ink:#070907;--paper:#fff;--green:#00c853;--green2:#2fe07a;--deep:#04150a;--grey:#f3f3ef;--line:#e5e5df;--mut:#686861;--red:#d92d20;--ease:cubic-bezier(.2,.75,.15,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a,button,input,select,textarea,label,[role=button],[tabindex]{-webkit-tap-highlight-color:transparent}
+:focus{outline:none}:focus-visible{outline:3px solid var(--green2);outline-offset:3px;border-radius:8px;box-shadow:0 0 0 6px rgba(0,200,83,.16)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(0,200,83,.16)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer;background:none;border:0;color:inherit}img{display:block;max-width:100%}::selection{background:var(--green);color:var(--deep)}
+.wrap{max-width:1320px;margin:auto;padding:0 42px}.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3{letter-spacing:-.052em;line-height:.94;font-weight:680}.eyebrow{font-size:14px;font-weight:720;letter-spacing:.02em}.eyebrow i{font-style:normal;color:var(--green)}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:15px 26px;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
+.pill svg{width:17px;height:17px;flex:none}.pill::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.pill:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(0,0,0,.18)}.pill:hover::after{transform:translateX(120%)}.pill:active{transform:translateY(-1px) scale(.985)}
+.pill-white{background:#fff;color:var(--ink)}.pill-black{background:var(--ink);color:#fff}.pill-green{background:var(--green);color:var(--deep)}.pill-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+.pill-ghost-d{box-shadow:inset 0 0 0 1.5px #d5d5cd;color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid var(--green2);outline-offset:3px;border-radius:8px}
+/* nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--green);z-index:100}
+nav{position:fixed;inset:0 0 auto;z-index:90;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+nav .bar{height:76px;max-width:1480px;margin:auto;padding:0 42px;display:flex;align-items:center;gap:36px}
+.logo{display:inline-flex;flex-direction:column;line-height:.9;font-size:24px;font-weight:850;letter-spacing:-.065em}.logo b{color:#00e676;font-weight:850}.logo small{font-size:8.5px;font-weight:700;letter-spacing:.52em;margin-top:4px}
+.nav-links{display:flex;gap:29px;font-size:14.5px;font-weight:560}.nav-links a{position:relative;opacity:.92;padding:6px 0}.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}.nav-right{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:14.5px;font-weight:650}.nav-right .pill{padding:11px 21px}
+nav.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(1.4);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.07)}nav.scrolled .pill-white{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:50%;place-items:center}.burger svg{width:22px;height:22px}
+.mobile-menu{display:none;background:rgba(255,255,255,.97);color:var(--ink);padding:8px 24px 26px;box-shadow:0 24px 50px rgba(0,0,0,.18)}.mobile-menu a{display:flex;justify-content:space-between;padding:16px 2px;font-size:21px;font-weight:680;letter-spacing:-.03em;border-bottom:1px solid var(--line)}nav.open .mobile-menu{display:block;animation:menuIn .45s var(--ease) both}@keyframes menuIn{from{opacity:0;transform:translateY(-12px)}}
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:#0b0e0b;color:#fff;isolation:isolate}
+.hero-img{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;object-position:72% 20%;will-change:transform;transform:scale(1.04)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(92deg,rgba(3,9,5,.82),rgba(3,9,5,.54) 40%,rgba(3,9,5,.04) 70%),linear-gradient(0deg,rgba(0,0,0,.62),transparent 44%),linear-gradient(180deg,rgba(0,0,0,.42),transparent 28%)}
+.hero-grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");pointer-events:none}
+.hero-in{position:relative;z-index:5;max-width:1480px;margin:auto;padding:16vh 42px 150px}
+.hero h1{font-size:clamp(64px,8.4vw,132px);max-width:9ch;margin:20px 0 26px}.hero h1 .line{display:block;overflow:hidden}.hero h1 .line>span{display:block;transform:translateY(112%);animation:lineUp 1.05s var(--ease) forwards}.hero h1 .line:nth-child(2)>span{animation-delay:.12s}.hero h1 .line:nth-child(3)>span{animation-delay:.24s;color:var(--green)}
+@keyframes lineUp{to{transform:none}}.hero .lede{font-size:20px;line-height:1.48;max-width:41ch;color:rgba(255,255,255,.9);font-weight:520;animation:fadeUp 1s .45s var(--ease) both}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;animation:fadeUp 1s .58s var(--ease) both}@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}}
+.hero-note{display:flex;gap:9px;align-items:center;margin-top:22px;font-size:13.5px;color:rgba(255,255,255,.76);animation:fadeUp 1s .7s var(--ease) both}.hero-note svg{width:16px;height:16px;color:var(--green2)}
+.orbit-stage{position:absolute;z-index:3;right:1%;top:4%;width:min(60vw,900px);aspect-ratio:1;pointer-events:none}
+.orbit-ring{position:absolute;inset:0;border:1.5px solid rgba(255,255,255,.42);border-radius:50%;transform:rotate(-14deg) scaleY(.82)}
+.orbit-ring::before,.orbit-ring::after{content:"";position:absolute;border-radius:50%}.orbit-ring::before{inset:10%;border:1px dashed rgba(255,255,255,.3)}.orbit-ring::after{inset:23%;border:1px solid rgba(47,224,122,.28)}
+.orbit-chip{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:auto;will-change:transform;transition:filter .3s}
+.orbit-chip .face{width:66px;height:66px;border-radius:50%;overflow:hidden;border:3px solid #fff;background:#181a18;box-shadow:0 18px 40px rgba(0,0,0,.38);display:grid;place-items:center;color:#fff;font-weight:800;transition:transform .3s var(--ease)}
+.orbit-chip .face img{width:100%;height:100%;object-fit:cover}.orbit-chip:hover .face{transform:scale(1.1)}
+.orbit-chip .tag{background:#fff;color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:760;box-shadow:0 10px 26px rgba(0,0,0,.28);display:flex;gap:7px}.up{color:#00913d}.dn{color:var(--red)}
+.hero-stats{position:absolute;z-index:5;left:42px;right:42px;bottom:34px;max-width:1396px;margin:auto;display:flex;gap:52px;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:29px;letter-spacing:-.045em}.hero-stats div span{font-size:11.5px;font-weight:720;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.74)}
+.scroll-cue{position:absolute;z-index:5;right:42px;bottom:34px;width:52px;height:52px;border:1px solid rgba(255,255,255,.45);border-radius:50%;display:grid;place-items:center;animation:cue 2.2s ease-in-out infinite}.scroll-cue svg{width:20px;height:20px}@keyframes cue{50%{transform:translateY(8px)}}
+/* ticker */
+.ticker{background:#050605;color:#fff;overflow:hidden;padding:14px 0;border-block:1px solid #222}.ticker-track{display:flex;width:max-content;animation:belt 48s linear infinite}.ticker:hover .ticker-track{animation-play-state:paused}
+.tk{display:inline-flex;align-items:center;gap:9px;padding:0 27px;font-size:14px;font-weight:650;white-space:nowrap}.tk img,.tk .coin{width:23px;height:23px;border-radius:50%;object-fit:cover;background:#222;display:grid;place-items:center;font-size:10px}.tk .px{color:#bdbdb4;font-weight:520}.tk .up{color:var(--green2)}.tk .dn{color:#ff7a6e}@keyframes belt{to{transform:translateX(-50%)}}
+.ticker-fallback{padding:0 42px;display:flex;gap:14px;color:#cfcfc6}.ticker-fallback button{color:var(--green2);font-weight:750;text-decoration:underline}
+/* sections */
+section{padding:128px 0;position:relative;scroll-margin-top:70px}.sec-head{text-align:center;max-width:880px;margin:0 auto 58px}.sec-head h2{font-size:clamp(46px,5.8vw,82px)}.sec-head p{margin-top:20px;font-size:18.5px;line-height:1.55;color:var(--mut);font-weight:520}
+.rv{opacity:0;transform:translateY(38px);transition:opacity .95s ease,transform .95s var(--ease)}.rv.in{opacity:1;transform:none}.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+.tabs{display:inline-flex;background:var(--grey);border-radius:999px;padding:5px;gap:4px;margin-top:36px;flex-wrap:wrap;justify-content:center;position:relative}
+.tabs button{padding:12px 27px;border-radius:999px;font-size:15px;font-weight:650;color:#55554f;display:inline-flex;gap:8px;align-items:center;transition:.3s}.tabs button svg{width:16px;height:16px}.tabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.split{display:grid;grid-template-columns:1fr 1.12fr;gap:76px;align-items:center}.split h3{font-size:clamp(42px,4.7vw,68px);max-width:11ch}.split .copy{margin-top:22px;font-size:18px;line-height:1.58;color:var(--mut);max-width:45ch;font-weight:520}
+.checks{list-style:none;margin-top:30px;display:grid;gap:15px}.checks li{display:flex;gap:12px;font-size:16px;font-weight:570}.checks svg{width:21px;height:21px;color:#00913d;flex:none}
+.panel{background:linear-gradient(145deg,#f6f6f1,#ecece6);border-radius:38px;padding:36px;min-height:520px;display:grid;place-items:center;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px dashed rgba(0,0,0,.13);right:-180px;top:-220px;animation:spin 36s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.phone-card{position:relative;background:#fff;border-radius:28px;box-shadow:0 34px 80px rgba(0,0,0,.12);padding:32px;width:min(450px,100%)}
+.phone-card .k{font-size:13px;color:var(--mut);font-weight:650;text-align:center}.phone-card .big{font-size:56px;font-weight:730;letter-spacing:-.055em;text-align:center;margin:7px 0 4px}.phone-card .sub{text-align:center;color:var(--mut);font-size:14px;font-weight:560;margin-bottom:22px}
+.row{display:flex;align-items:center;gap:13px;padding:14px 2px;border-top:1px solid var(--line);font-size:15px;transition:background .25s,padding .25s}.row:hover{background:#fafaf7;padding-left:8px}
+.row img,.row .av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}.row .av{background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800}.row .av svg{width:18px;height:18px}
+.row b{font-weight:680;letter-spacing:-.02em}.row small{display:block;color:var(--mut);font-size:13px;font-weight:520}.row .amt{margin-left:auto;font-weight:760;text-align:right}.row .tick{width:23px;height:23px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center}.row .tick svg{width:13px;height:13px}
+.panel-note{position:relative;margin-top:17px;font-size:12.5px;color:var(--mut);text-align:center;font-weight:560}.tab-panel{display:none}.tab-panel.active{display:block;animation:panelIn .65s var(--ease) both}@keyframes panelIn{from{opacity:0;transform:translateY(22px) scale(.99)}}
+.calc{display:grid;gap:18px}.calc label{font-size:13px;font-weight:720;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.money-input{display:flex;align-items:center;gap:8px;border:1.5px solid #d9d9d1;border-radius:18px;padding:15px 18px;font-size:24px;font-weight:730}.money-input input{border:0;outline:0;width:100%;font-weight:730;letter-spacing:-.03em}
+input[type=range]{width:100%;accent-color:var(--green);height:28px}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.seg button{padding:12px 4px;border-radius:13px;background:var(--grey);font-weight:720;transition:.25s}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:12px}.calc-out div{background:var(--grey);border-radius:18px;padding:18px}.calc-out small{display:block;color:var(--mut);font-weight:650;margin-bottom:5px}.calc-out b{font-size:25px;letter-spacing:-.04em}
+
+/* FINAL J+I+K */
+:root{--ivory:#f7f5ee;--neon:#00e676}
+.hero h1 .line:last-child>span{color:var(--neon)}
+.hero .eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px}
+.hero-ctas .pill-white{background:var(--neon);color:#04150a;box-shadow:6px 6px 0 #000}
+.hero-ctas .pill-white:hover{box-shadow:3px 3px 0 #000}
+#orbit{background:var(--ivory)}
+#orbit h2,#trust h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.03em}
+#orbit h2 em,#trust h2 em{color:#00994d}
+.sec-head .eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px}
+.kinetic{overflow:hidden;background:#070907;color:#fff;border-block:1px solid #222;padding:16px 0}
+.kinetic-track{display:flex;gap:0;width:max-content;animation:belt 28s linear infinite;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(28px,4vw,54px);line-height:1;white-space:nowrap}
+.kinetic-track span{padding:0 28px}.kinetic-track b{color:var(--neon);font-weight:900}
+.kinetic:hover .kinetic-track{animation-play-state:paused}
+.tcard{transition:transform .35s var(--ease),box-shadow .35s}
+.tcard:hover{transform:translateY(-6px);box-shadow:8px 8px 0 #070907}
+.tcard .go{cursor:pointer}
+.pinbtn{margin-top:14px;display:inline-flex;gap:8px;align-items:center;font-weight:750;font-size:14px;padding:9px 14px;border:1.5px solid #d5d5cd;border-radius:999px;background:#fff;transition:.25s}
+.pinbtn[aria-pressed="true"]{background:#070907;color:#fff;border-color:#070907}
+.pinbtn:hover{transform:translateY(-2px)}
+.drawer{position:fixed;inset:0;z-index:120;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer-bg{position:absolute;inset:0;background:rgba(4,10,6,.55);opacity:0;transition:opacity .35s}
+.drawer.open .drawer-bg{opacity:1}
+.drawer-panel{position:absolute;right:0;top:0;height:100dvh;width:min(440px,94vw);background:#fff;padding:34px;overflow:auto;transform:translateX(105%);transition:transform .45s var(--ease);box-shadow:-30px 0 80px rgba(0,0,0,.3)}
+.drawer.open .drawer-panel{transform:none}
+.drawer-panel h3{font-size:42px;margin:18px 0 6px}.drawer-panel .coin{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.drawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.drawer-grid div{background:var(--ivory);border:1px solid var(--line);border-radius:18px;padding:16px}
+.drawer-grid small{display:block;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.drawer-grid b{font-size:20px}
+.drawer-close{width:44px;height:44px;border-radius:50%;background:#070907;color:#fff;display:grid;place-items:center;font-size:20px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#070907;color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;z-index:130;opacity:0;pointer-events:none;transition:.35s var(--ease);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.nav-links a.active{color:var(--neon)}
+.nav-links a.active::after{transform:scaleX(1)}
+.kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid #d5d5cd;border-bottom-width:2px;border-radius:6px;padding:2px 6px;color:var(--mut)}
+@media(max-width:640px){.kinetic-track{font-size:30px}.drawer-panel{padding:24px}}
+@media(prefers-reduced-motion:reduce){.kinetic-track{animation:none}}
+.feed-grid.list{grid-template-columns:1fr}.feed-grid.list .tcard{display:grid;grid-template-columns:1.2fr 2fr auto;gap:18px;align-items:center}.feed-grid.list .stats{grid-template-columns:repeat(6,1fr)}
+@media(max-width:760px){.feed-grid.list .tcard{display:block}.feed-grid.list .stats{grid-template-columns:repeat(3,1fr)}}</style><style>/* refinement pass: hero fit, glass stats, dashboard density, touch targets */
+.hero{min-height:max(100svh,820px)}.hero-in{padding-top:13.5vh;padding-bottom:170px}.hero h1{font-size:clamp(60px,7.6vw,118px)}
+.hero-stats{justify-content:space-between;bottom:26px;padding:18px 24px;border:1px solid rgba(255,255,255,.18);border-radius:24px;background:rgba(5,10,6,.42);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.scroll-cue{bottom:112px}.dash{padding-top:96px}.dash-head h2{max-width:14ch}.tcard{min-height:330px}.sorts{overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{min-height:44px;white-space:nowrap}.tabs button,.toggle,.faq-q{min-height:48px}.foot-col a{padding:8px 0}
+@media(max-width:640px){.hero{min-height:max(100svh,780px)}.hero-in{padding-top:112px;padding-bottom:150px}.hero h1{font-size:56px}.hero-img{object-position:44% 16%}.hero-stats{gap:16px;padding:15px 17px;bottom:18px}.hero-stats div{flex:1}.hero-stats div span{line-height:1.35;display:block}.dash{padding-top:76px}.dash-tools{align-items:stretch}.search{flex:1 1 100%}.sorts{flex:1}.refresh{flex:none}.tcard{min-height:0}}
+</style>
+<style>/* grainient-inspired layer: animated mesh gradients, grain, transitions (original implementation) */
+:root{--gx:70%;--gy:20%;--hue:0deg}
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");animation:grainShift 1.2s steps(4) infinite}
+@keyframes grainShift{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}}
+.hero::before,.cine::before,.card-theatre::after,.plan::before,.faq::before,.wait::before{content:"";position:absolute;inset:-25%;pointer-events:none;background:
+ radial-gradient(38% 42% at 18% 28%,rgba(0,200,83,.5),transparent 70%),
+ radial-gradient(34% 40% at 82% 18%,rgba(47,224,122,.38),transparent 70%),
+ radial-gradient(42% 46% at 72% 84%,rgba(0,150,136,.34),transparent 72%),
+ radial-gradient(30% 34% at 28% 88%,rgba(163,230,53,.26),transparent 70%);
+filter:blur(46px) saturate(1.25) hue-rotate(var(--hue));animation:meshFlow 16s ease-in-out infinite alternate;mix-blend-mode:screen}
+.hero::before{z-index:1}.hero-in,.hero-stats,.orbit-stage{z-index:6}
+.cine,.faq,.wait{position:relative;overflow:hidden}.cine::before,.faq::before{opacity:.55}.wait::before{opacity:.35;mix-blend-mode:multiply}
+.plan::before{z-index:1}.plan-in{z-index:3}
+@keyframes meshFlow{0%{transform:translate(-4%,-3%) rotate(-2deg) scale(1)}50%{transform:translate(3%,2%) rotate(2deg) scale(1.08)}100%{transform:translate(-2%,4%) rotate(-1deg) scale(1.04)}}
+.eyebrow i{background:linear-gradient(92deg,var(--green),#a3e635,var(--green2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gradSlide 5s ease-in-out infinite alternate}
+@keyframes gradSlide{to{background-position:100% 0}}
+.pill-green,.pill-black{background:linear-gradient(115deg,#04150a,#063d1e 42%,#00c853 130%);background-size:190% 190%;transition:background-position .6s var(--ease),transform .3s var(--ease),box-shadow .3s}
+.pill-green{background:linear-gradient(115deg,#00c853,#2fe07a 45%,#a3e635 110%);background-size:190% 190%}
+.pill:hover{background-position:88% 50%}
+.rv{filter:blur(10px);transition:opacity .95s ease,transform .95s var(--ease),filter .95s ease}.rv.in{filter:blur(0)}
+.pcard,.tcard,.trust,.phone-card{position:relative}
+.pcard::after,.tcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,rgba(0,200,83,.65),transparent 38%,transparent 62%,rgba(163,230,53,.55));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s;pointer-events:none}
+.pcard:hover::after,.tcard:hover::after{opacity:1}
+.pcard .ph img{filter:saturate(1.06)}.pcard:hover .ph img{transform:scale(1.09) rotate(.4deg)}
+.ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.panel{background:radial-gradient(560px 380px at 72% 18%,rgba(0,200,83,.16),transparent 62%),linear-gradient(145deg,#f7f7f2,#eaeae3)}
+.tab-panel.active{animation:panelIn .7s var(--ease) both}
+.bank-card .card-face{background:radial-gradient(520px 300px at var(--gx) var(--gy),rgba(47,224,122,.34),transparent 62%),linear-gradient(135deg,#1d2a1e,#050605 48%,#0c1a0e)}
+.dash{background:radial-gradient(900px 480px at 12% 0%,rgba(0,200,83,.13),transparent 60%),radial-gradient(800px 460px at 92% 18%,rgba(163,230,53,.1),transparent 60%),linear-gradient(180deg,#f3f3ef,#e7e7df)}
+.scorebar i{background:linear-gradient(90deg,#007a33,var(--green),#a3e635);background-size:180% 100%;animation:gradSlide 3.5s ease-in-out infinite alternate}
+.sorts button[aria-pressed=true],.tabs button[aria-selected=true]{background:linear-gradient(115deg,#04150a,#0a5c2c);box-shadow:0 12px 28px rgba(0,200,83,.24)}
+.faq-item{transition:background .45s}.faq-item.open{background:linear-gradient(92deg,rgba(0,200,83,.1),transparent 65%)}
+footer{background:radial-gradient(760px 380px at 85% 0%,rgba(0,200,83,.16),transparent 62%),#070907}
+::selection{background:linear-gradient(92deg,var(--green),#a3e635)}
+@media(prefers-reduced-motion:reduce){body::after,.hero::before,.cine::before,.card-theatre::after,.plan::before,.faq::before,.wait::before{animation:none}.rv{filter:none}}
+</style><style>/* smooth motion: compositor-only premium layer */
+body::after{display:none}
+.hero-grain{mix-blend-mode:normal;opacity:.07}
+.hero::before,.cine::before,.card-theatre::after,.plan::before,.faq::before,.wait::before{inset:-12%;filter:none;mix-blend-mode:normal;will-change:transform;contain:paint;background:radial-gradient(46% 52% at 18% 28%,rgba(0,200,83,.34),transparent 72%),radial-gradient(42% 48% at 82% 18%,rgba(47,224,122,.26),transparent 72%),radial-gradient(50% 54% at 72% 84%,rgba(0,150,136,.24),transparent 74%),radial-gradient(38% 42% at 28% 88%,rgba(163,230,53,.18),transparent 72%)}
+.cine::before,.faq::before{opacity:.5}.wait::before{opacity:.28}
+.rv{filter:none;transition:opacity .8s ease,transform .8s var(--ease)}.rv.in{filter:none}
+.eyebrow i,.scorebar i{animation:none}
+nav.scrolled{backdrop-filter:blur(10px)}.hero-stats{backdrop-filter:blur(10px)}
+.notif{backdrop-filter:none;background:rgba(18,21,18,.94)}
+.tabs.dark{backdrop-filter:none;background:rgba(12,14,12,.82)}
+.panel::before{animation:none}
+.ticker-track{will-change:transform;contain:layout paint}
+.orbit-chip{transition:none;contain:layout paint}
+#progress{width:100%;transform:scaleX(0);transform-origin:left;will-change:transform}
+.live-dot::before{animation:pulseSoft 1.8s ease-in-out infinite}@keyframes pulseSoft{50%{opacity:.35;transform:scale(.78)}}
+.hero-img,.cine-photo img,.plan img.bg{backface-visibility:hidden}
+.cine::before,.card-theatre::after,.plan::before,.wait::before{animation:none}.orbit-chip .face{box-shadow:0 10px 24px rgba(0,0,0,.32)}@media(max-width:700px){.hero::before,.cine::before,.card-theatre::after,.plan::before,.faq::before,.wait::before{animation-duration:24s}body::after{opacity:.025}}
+</style></head><body>
+<div id="progress"></div>
+<nav id="nav"><div class="bar">
+<a class="logo" href="/" aria-label="tailscout. CARDS home"><span>tailscout<b>.</b></span><small>CARDS</small></a>
+<div class="nav-links"><a href="/orbit">Orbit</a><a href="/sweep">Sweep</a><a href="/card">Card</a><a href="/plans">Plans</a><a href="/dashboard">Live feed</a><a href="/faq">FAQ</a></div>
+<div class="nav-right"><a class="login" href="https://t.me/tailscout_scout_bot" target="_blank" rel="noopener">Open bot</a><a class="pill pill-white magnetic" href="/waitlist">Get the card</a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+<div class="mobile-menu"><a href="/orbit">Orbit <span>→</span></a><a href="/sweep">Sweep <span>→</span></a><a href="/card">Card <span>→</span></a><a href="/plans">Plans <span>→</span></a><a href="/dashboard">Live feed <span>→</span></a><a href="/faq">FAQ <span>→</span></a><a href="https://t.me/tailscout_scout_bot" target="_blank" rel="noopener">Telegram bot <span>↗</span></a></div></nav>
+
+<header class="hero" id="top">
+<img class="hero-img" id="heroImg" src="/assets/hero.webp" alt="Woman in a black suit holding a black TailScout card toward the camera in a marble arcade">
+<div class="hero-shade"></div><div class="hero-grain"></div>
+<div class="orbit-stage" id="orbitStage" aria-label="Live trending tokens in orbit"><div class="orbit-ring"></div><div id="orbitChips"></div></div>
+<div class="hero-in"><div class="eyebrow">TailScout Cards </div>
+<h1><span class="line"><span>Gains made</span></span><span class="line"><span>for</span></span><span class="line"><span>spending</span></span></h1>
+<p class="lede">Scout Solana tokens with a real score, sweep the tail of every win, and spend it by card. One orbit for the whole run.</p>
+<div class="hero-ctas"><a class="pill pill-white magnetic" href="/orbit">Explore the orbit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="pill pill-ghost magnetic" href="/dashboard">See the live feed</a></div>
+<div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Honest up front: the card is not issued yet. Scouting is live today.</div></div>
+<div class="hero-stats"><div><b id="statTokens">—</b><span>Tokens scored live</span></div><div><b id="statTop">—</b><span>Top score right now</span></div><div><b id="statTrend">—</b><span>Trending in orbit</span></div></div>
+<a class="scroll-cue" href="/orbit" aria-label="Scroll to orbit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+</header>
+<div class="ticker" aria-label="Live trending tokens"><div class="ticker-track" id="tickerTrack"><div class="ticker-fallback">Loading live ticker…</div></div></div>
+<style>
+/* cinematic settle + card theatre */
+.cine{background:#000;color:#fff;padding:0;overflow:hidden}.cine-grid{display:grid;grid-template-columns:1.08fr 1fr;min-height:820px}
+.cine-photo{position:relative;overflow:hidden}.cine-photo img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:center 28%;will-change:transform}
+.cine-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 52%,#000),linear-gradient(0deg,rgba(0,0,0,.55),transparent 46%)}
+.notif{position:absolute;z-index:3;left:7%;display:flex;align-items:center;gap:13px;background:rgba(18,21,18,.9);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.13);border-radius:19px;padding:15px 19px;min-width:320px;box-shadow:0 26px 56px rgba(0,0,0,.48);animation:bob 6s ease-in-out infinite}
+.notif img,.notif .av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#222;display:grid;place-items:center;font-weight:800}.notif b{font-size:15px}.notif small{display:block;color:#aaa;font-weight:550}.notif .amt{margin-left:auto;font-weight:780;font-size:17px}.notif-1{bottom:27%}.notif-2{bottom:12%;animation-delay:-2.7s}@keyframes bob{50%{transform:translateY(-13px)}}
+.cine-copy{display:flex;flex-direction:column;justify-content:center;padding:96px 76px 96px 34px}.cine-copy .eyebrow{color:var(--green2);margin-bottom:18px}.cine-copy h2{font-size:clamp(48px,5.4vw,80px);max-width:10ch}.cine-copy p{margin:24px 0 36px;font-size:18.5px;line-height:1.58;color:#babab2;max-width:43ch;font-weight:520}
+.card-theatre{background:radial-gradient(900px 560px at 78% 8%,rgba(0,200,83,.2),transparent 58%),radial-gradient(700px 500px at 8% 92%,rgba(47,224,122,.12),transparent 55%),#070907;color:#fff;overflow:hidden}
+.theatre-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:70px;align-items:center}.theatre-copy h2{font-size:clamp(48px,5.6vw,84px);max-width:10ch}.theatre-copy p{margin:24px 0 34px;color:#b9b9b1;font-size:18.5px;line-height:1.58;max-width:44ch;font-weight:520}
+.control-row{display:flex;gap:11px;flex-wrap:wrap}.toggle{display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:12px 18px;font-weight:700;transition:.3s}.toggle svg{width:17px;height:17px}.toggle[aria-pressed=true]{background:#fff;color:var(--ink)}
+.card-stage{perspective:1500px;padding:34px 8px}.bank-card{position:relative;width:min(620px,100%);aspect-ratio:1.586;margin:auto;border-radius:30px;transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform}
+.card-face{position:absolute;inset:0;border-radius:30px;overflow:hidden;backface-visibility:hidden;background:linear-gradient(135deg,#20241f,#050605 48%,#10150f);box-shadow:0 54px 110px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.22);padding:34px;display:flex;flex-direction:column}
+.card-face::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at var(--gx,70%) var(--gy,20%),rgba(255,255,255,.28),transparent 34%);pointer-events:none}
+.card-face::after{content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(47,224,122,.3);border-radius:50%;right:-250px;bottom:-330px;box-shadow:0 0 0 58px rgba(47,224,122,.035),0 0 0 118px rgba(47,224,122,.025)}
+.card-back{transform:rotateY(180deg)}.bank-card.flipped{transform:rotateY(180deg)!important;transition:transform .9s var(--ease)}
+.card-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start}.card-logo{display:inline-flex;flex-direction:column;line-height:.9;font-size:29px;font-weight:850;letter-spacing:-.065em}.card-logo b{color:#00e676}.card-logo small{font-size:9.5px;font-weight:700;letter-spacing:.52em;margin-top:5px}
+.nfc{width:34px;height:34px;color:#e8e8e0}.chip{position:relative;z-index:2;width:58px;height:43px;border-radius:9px;margin-top:46px;background:linear-gradient(145deg,#f4d98b,#b98a35);box-shadow:inset 0 0 0 2px rgba(90,60,0,.28)}
+.chip::before,.chip::after{content:"";position:absolute;background:rgba(90,60,0,.35)}.chip::before{left:0;right:0;top:50%;height:2px}.chip::after{top:0;bottom:0;left:50%;width:2px}
+.card-status{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.card-status small{display:block;color:#a9a9a1;font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-bottom:6px}.card-status b{font-size:21px;letter-spacing:-.03em}.visa{font-size:31px;font-weight:850;font-style:italic;letter-spacing:-.06em}
+.frozen-veil{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:linear-gradient(135deg,rgba(190,230,255,.16),rgba(255,255,255,.04));backdrop-filter:blur(1.2px) saturate(.85);opacity:0;pointer-events:none;transition:.45s}.frozen-veil span{display:inline-flex;gap:9px;align-items:center;background:#fff;color:var(--ink);border-radius:999px;padding:12px 20px;font-weight:780}.frozen-veil svg{width:18px;height:18px}.bank-card.frozen .frozen-veil{opacity:1}
+.card-shadow{height:34px;width:72%;margin:28px auto 0;background:radial-gradient(ellipse,rgba(0,200,83,.34),transparent 68%);filter:blur(12px);animation:shadowPulse 4s ease-in-out infinite}@keyframes shadowPulse{50%{transform:scaleX(.88);opacity:.65}}
+/* plan */
+.plan{position:relative;padding:0;color:#fff;overflow:hidden;background:#0b0f0b}.plan img.bg{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:center 34%;will-change:transform}
+.plan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.66),rgba(0,0,0,.16) 44%,rgba(0,0,0,.76))}
+.plan-in{position:relative;z-index:2;text-align:center;padding:118px 42px 96px}.plan h2{font-size:clamp(48px,6vw,88px)}.plan .sub{margin-top:18px;font-size:18.5px;color:rgba(255,255,255,.87);font-weight:540}
+.ring-widget{margin:58px auto 10px;width:286px;height:286px;border-radius:50%;border:1.5px solid rgba(255,255,255,.62);background:rgba(6,11,7,.44);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.ring-widget svg.ring{position:absolute;inset:-2px;transform:rotate(-90deg)}.ring-widget circle{fill:none;stroke-width:3}.ring-widget .track{stroke:rgba(255,255,255,.17)}.ring-widget .prog{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .9s var(--ease)}
+.ring-widget .k{font-size:13.5px;font-weight:680;color:rgba(255,255,255,.86)}.ring-widget .amt{font-size:56px;font-weight:740;letter-spacing:-.055em}.ring-widget .of{font-size:14px;color:rgba(255,255,255,.76);font-weight:600}
+.tabs.dark{background:rgba(12,14,12,.58);backdrop-filter:blur(12px)}.tabs.dark button{color:#e9e9e2}.tabs.dark button[aria-selected=true]{background:#fff;color:var(--ink)}
+/* products */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.pcard{border-radius:34px;overflow:hidden;background:var(--grey);display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s}
+.pcard:hover{transform:translateY(-10px);box-shadow:0 38px 78px rgba(0,0,0,.15)}.pcard .ph{height:360px;overflow:hidden;position:relative}.pcard .ph img{width:100%;height:100%;object-fit:cover;object-position:center 24%;transition:transform .9s var(--ease)}.pcard:hover .ph img{transform:scale(1.075)}
+.pcard .badge{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.93);border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:780;display:inline-flex;gap:7px;align-items:center}.pcard .badge svg{width:14px;height:14px;color:#00913d}
+.pcard .bd{padding:30px;display:flex;flex-direction:column;gap:13px;flex:1}.pcard h3{font-size:32px}.pcard p{color:var(--mut);line-height:1.58;font-weight:520;flex:1}.pcard .foot{display:flex;align-items:center;justify-content:space-between}.pcard .price{font-weight:780;font-size:18px}.pcard .price small{display:block;color:var(--mut);font-size:12.5px;font-weight:620}
+.arrow-btn{width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:.35s var(--ease)}.arrow-btn:hover{background:var(--green);color:var(--deep);transform:rotate(45deg) scale(1.06)}.arrow-btn svg{width:20px;height:20px}
+/* dashboard */
+.dash{background:linear-gradient(180deg,#f3f3ef,#e9e9e2)}.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:34px;margin-bottom:38px;flex-wrap:wrap}.dash-head h2{font-size:clamp(44px,5.4vw,76px);max-width:12ch}.dash-head p{color:var(--mut);font-size:17.5px;font-weight:520;margin-top:16px;max-width:54ch;line-height:1.55}
+.live-dot{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.live-dot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,200,83,.45)}100%{box-shadow:0 0 0 13px rgba(0,200,83,0)}}
+.dash-tools{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-bottom:24px}.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 18px;min-width:min(340px,100%);box-shadow:0 8px 24px rgba(0,0,0,.05)}.search svg{width:18px;height:18px;color:var(--mut)}.search input{border:0;outline:0;width:100%;font-weight:560}
+.sorts{display:flex;background:#e4e4dc;border-radius:999px;padding:4px;gap:3px}.sorts button{padding:10px 18px;border-radius:999px;font-weight:680;color:#55554f;transition:.25s}.sorts button[aria-pressed=true]{background:var(--ink);color:#fff}
+.refresh{margin-left:auto;display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:12px 19px;font-weight:720;box-shadow:0 8px 24px rgba(0,0,0,.05)}.refresh svg{width:16px;height:16px}.refresh.spin svg{animation:spin .8s linear infinite}
+.feed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.tcard{position:relative;background:#fff;border-radius:28px;padding:25px;display:flex;flex-direction:column;gap:16px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s;animation:cardIn .7s var(--ease) both}
+.tcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at var(--mx,80%) var(--my,0%),rgba(0,200,83,.11),transparent 60%);opacity:0;transition:.35s;pointer-events:none}.tcard:hover{transform:translateY(-7px);box-shadow:0 30px 62px rgba(0,0,0,.12)}.tcard:hover::before{opacity:1}@keyframes cardIn{from{opacity:0;transform:translateY(26px)}}
+.tcard .top{position:relative;display:flex;align-items:center;gap:13px}.tcard .top img,.tcard .coin{width:50px;height:50px;border-radius:50%;object-fit:cover;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.tcard .sym{font-size:21px;font-weight:780;letter-spacing:-.035em}.tcard .nm{color:var(--mut);font-size:13.5px;font-weight:540;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
+.score{margin-left:auto;text-align:center}.score b{font-size:25px;letter-spacing:-.045em}.score small{display:block;font-size:10px;color:var(--mut);font-weight:800;letter-spacing:.08em}
+.scorebar{position:relative;height:6px;border-radius:99px;background:#ecece7;overflow:hidden}.scorebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00913d,var(--green2));border-radius:99px;transition:width 1.1s var(--ease)}
+.tcard .stats{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:14px}.tcard .stats small{display:block;color:var(--mut);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.tcard .stats b{letter-spacing:-.02em}
+.verdict{position:relative;font-size:14.5px;font-weight:660;background:var(--grey);border-radius:15px;padding:13px 16px;line-height:1.42}
+.tcard .go{position:relative;margin-top:auto;display:inline-flex;gap:7px;align-items:center;font-weight:730}.tcard .go svg{width:16px;height:16px;transition:.25s}.tcard .go:hover{color:#00913d}.tcard .go:hover svg{transform:translate(2px,-2px)}
+.feed-state{grid-column:1/-1;background:#fff;border-radius:28px;padding:58px 30px;text-align:center;color:var(--mut);font-weight:550}.feed-state b{color:var(--ink);font-size:23px;display:block;margin-bottom:10px;letter-spacing:-.03em}
+.skel{height:258px;border-radius:28px;background:linear-gradient(100deg,#e8e8e2 40%,#f8f8f4 50%,#e8e8e2 60%);background-size:200% 100%;animation:shim 1.35s infinite}@keyframes shim{to{background-position:-200% 0}}
+.dash-note{margin-top:22px;color:var(--mut);font-size:13.5px;font-weight:550}
+/* trust wait faq footer */
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.trust{border:1px solid var(--line);border-radius:28px;padding:30px;transition:.4s var(--ease)}.trust:hover{transform:translateY(-6px);border-color:#bfe9cf;box-shadow:0 26px 54px rgba(0,0,0,.08)}
+.trust .ic{width:54px;height:54px;border-radius:17px;background:#e9f9ef;color:#00913d;display:grid;place-items:center;margin-bottom:22px}.trust .ic svg{width:25px;height:25px}.trust h3{font-size:24px;margin-bottom:10px}.trust p{color:var(--mut);line-height:1.58;font-weight:520}
+.wait{background:radial-gradient(800px 420px at 50% 0%,rgba(0,200,83,.14),transparent 62%),#fff;text-align:center}.wait h2{font-size:clamp(48px,6.4vw,92px);max-width:14ch;margin:auto}.wait p{margin:24px auto 40px;color:var(--mut);font-size:18.5px;font-weight:520;max-width:54ch;line-height:1.58}
+.wait form{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}.wait input{width:min(400px,88vw);padding:17px 25px;border-radius:999px;border:1.5px solid #d7d7cf;font-size:16px;outline:none;transition:.3s}.wait input:focus{border-color:#00913d;box-shadow:0 0 0 5px rgba(0,200,83,.13)}
+
+.wait .wait-card{max-width:760px;margin:auto;background:rgba(255,255,255,.82);border:1px solid rgba(10,10,11,.09);border-radius:34px;padding:30px;box-shadow:0 34px 90px rgba(10,10,11,.12);backdrop-filter:blur(18px);text-align:left}
+.wait .wait-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wait label{font-size:12px;font-weight:820;letter-spacing:.08em;text-transform:uppercase;color:#55554f}
+.wait label input{margin-top:8px;width:100%}.wait .consent{display:flex;gap:11px;align-items:flex-start;margin:18px 2px;font-size:14px;line-height:1.45;text-transform:none;letter-spacing:0;font-weight:560;color:#44443f}
+.wait .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#00913d;flex:none}.wait .wait-actions{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.wait .wait-status{display:none;margin-top:18px;padding:16px 18px;border-radius:18px;background:#eafff1;border:1px solid rgba(0,145,61,.22);font-weight:680;line-height:1.5}
+.wait .wait-status.error{background:#fff1f1;border-color:rgba(190,30,30,.2);color:#7a1717}.wait .wait-status.show{display:block;animation:panelIn .45s var(--ease) both}
+.wait button[disabled]{opacity:.55;pointer-events:none}.wait .hp{position:absolute;left:-9999px;opacity:0}
+@media(max-width:700px){.wait .wait-card{padding:22px;border-radius:26px}.wait .wait-grid{grid-template-columns:1fr}.wait .wait-actions>*{width:100%;justify-content:center}}
+.wait .done{display:none;align-items:center;gap:10px;justify-content:center;font-weight:740;font-size:17px}.wait .done svg{width:23px;height:23px;color:#00913d}
+.faq{background:#000;color:#fff}.faq h2{text-align:center;font-size:clamp(48px,5.8vw,82px);margin-bottom:66px}.faq-list{max-width:1000px;margin:auto}.faq-item{border-top:1px solid #2b2b27}.faq-item:last-child{border-bottom:1px solid #2b2b27}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left;padding:31px 6px;font-size:clamp(19px,2.25vw,27px);font-weight:620;letter-spacing:-.032em;color:#fff}
+.faq-q .plus{width:35px;height:35px;flex:none;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;transition:.4s var(--ease)}.faq-q .plus svg{width:17px;height:17px}.faq-item.open .plus{transform:rotate(45deg);background:var(--green)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}.faq-a p{padding:0 62px 34px 6px;color:#b7b7af;font-size:17px;line-height:1.62;font-weight:520;max-width:74ch}.faq-a a{color:var(--green2);font-weight:720}
+footer{background:#0f1210;color:#d8d8d1;padding:88px 0 44px}.foot-grid{display:grid;grid-template-columns:1.55fr repeat(4,1fr);gap:46px;padding-bottom:58px;border-bottom:1px solid #262a26}
+.foot-brand .logo{color:#fff;font-size:31px}.foot-brand .logo small{font-size:10.5px}.foot-brand p{margin-top:17px;color:#9b9b94;line-height:1.62;font-weight:520;max-width:33ch}.foot-social{display:flex;gap:10px;margin-top:25px}.foot-social a{width:43px;height:43px;border-radius:50%;border:1px solid #343834;display:grid;place-items:center;transition:.3s}.foot-social a:hover{background:var(--green);color:var(--deep);border-color:var(--green);transform:translateY(-3px)}.foot-social svg{width:18px;height:18px}
+footer h4{color:#fff;font-size:14px;margin-bottom:19px}.foot-col a{display:block;padding:6px 0;color:#babab2;font-size:15px;font-weight:520;transition:.25s}.foot-col a:hover{color:#fff;transform:translateX(4px)}
+.foot-base{display:flex;gap:27px;flex-wrap:wrap;align-items:center;padding-top:31px;font-size:13.5px;color:#8f8f87;font-weight:560}.foot-base a:hover{color:#fff}.foot-legal{margin-top:23px;font-size:12.5px;line-height:1.68;color:#77776f;max-width:112ch}
+@media(max-width:1080px){.split,.theatre-grid{grid-template-columns:1fr;gap:50px}.cards,.feed-grid{grid-template-columns:1fr 1fr}.trust-grid{grid-template-columns:1fr 1fr}.cine-grid{grid-template-columns:1fr}.cine-photo{min-height:560px}.cine-copy{padding:76px 42px}.foot-grid{grid-template-columns:1fr 1fr 1fr}.nav-links{display:none}.orbit-stage{width:92vw;right:-28%}}
+@media(max-width:640px){.wrap{padding:0 22px}section{padding:84px 0}nav .bar{padding:0 20px;gap:15px}.nav-right .login{display:none}.burger{display:grid}.hero{min-height:100svh}.hero-in{padding:13vh 22px 138px}.hero h1{font-size:59px}.hero .lede{font-size:17.5px;max-width:34ch}.hero-img{object-position:64% 17%}.orbit-stage{width:94vw;right:-34%;top:3%}.orbit-chip{display:none}.orbit-chip .face{width:50px;height:50px}.orbit-chip .tag{font-size:11.5px;padding:5px 10px}.hero-stats{left:22px;right:22px;gap:22px;bottom:26px;flex-wrap:nowrap}.hero-stats div b{font-size:20px}.hero-stats div span{font-size:9.5px}.scroll-cue{display:none}.cards,.feed-grid,.trust-grid{grid-template-columns:1fr}.panel{padding:21px;min-height:0}.phone-card{padding:25px}.phone-card .big{font-size:46px}.notif{min-width:0;width:calc(100% - 40px);left:20px}.cine-photo{min-height:500px}.cine-copy{padding:70px 24px}.card-face{padding:24px;border-radius:24px}.bank-card{border-radius:24px}.chip{margin-top:28px}.card-status b{font-size:17px}.visa{font-size:25px}.plan-in{padding:88px 22px 74px}.ring-widget{width:242px;height:242px}.ring-widget .amt{font-size:47px}.foot-grid{grid-template-columns:1fr 1fr}.faq-a p{padding-right:6px}.refresh{margin-left:0}.seg{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.hero h1 .line>span{transform:none}.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+</style>
+
+<div class="kinetic" aria-hidden="true"><div class="kinetic-track"><span>Scout live</span><b>·</b><span>Sweep the tail</span><b>·</b><span>Spend anywhere</span><b>·</b><span>Scout live</span><b>·</b><span>Sweep the tail</span><b>·</b><span>Spend anywhere</span><b>·</b></div></div><section id="orbit"><div class="wrap">
+<div class="sec-head rv"><div class="eyebrow">One run, one orbit <i>· live</i></div><h2>Scout. Sweep. <em>Spend.</em></h2><p>Every token you scout, every tail you sweep and every tap of the card lives in the same loop.</p>
+<div class="tabs" role="tablist" aria-label="Orbit steps">
+<button role="tab" aria-selected="true" data-tab="scout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M12 12 19 5"/><path d="M20.2 15.5A9 9 0 1 1 18 5.2"/></svg>Scout</button>
+<button role="tab" aria-selected="false" data-tab="sweep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Sweep</button>
+<button role="tab" aria-selected="false" data-tab="spend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Spend</button></div></div>
+
+<div class="tab-panel active" data-panel="scout"><div class="split">
+<div class="rv"><h3>See the tail before it runs</h3><p class="copy">TailScout scores trending Solana tokens out of 100 from liquidity, volume, momentum, pool age and holder spread. Plain verdicts, no hype.</p>
+<ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Live score, price, liquidity and volume</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Risk flags in plain language</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One tap into the full TailScout report</li></ul>
+<p style="margin-top:34px"><a class="pill pill-black magnetic" href="/dashboard">Open live feed</a></p></div>
+<div class="panel rv rv-d1"><div><div class="phone-card"><div class="k">Top scouted right now</div><div class="big mono" id="scoutBig">—</div><div class="sub" id="scoutSub">Loading live scores…</div><div id="scoutRows"></div></div><div class="panel-note" id="scoutNote">Live TailScout feed. Scores are a screening aid, not financial advice.</div></div></div>
+</div></div>
+
+<div class="tab-panel" data-panel="sweep"><div class="split">
+<div><h3>Bank the tail, keep the run</h3><p class="copy">Set the rule before emotion gets a vote. Sweep a slice of every win into spendable balance while the rest keeps running.</p>
+<ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your profit, your percentage, your call</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Calculator uses only numbers you enter</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No invented balance, ever</li></ul></div>
+<div class="panel"><div><div class="phone-card calc"><div class="k">Sweep calculator</div>
+<label for="profitInput">Profit to split</label><div class="money-input"><span>$</span><input id="profitInput" inputmode="decimal" placeholder="Enter profit" aria-label="Profit in dollars"></div>
+<label for="sweepRange">Sweep percentage <span id="sweepPct" class="mono">25%</span></label><input id="sweepRange" type="range" min="5" max="90" value="25" step="5">
+<div class="seg" id="sweepSeg"><button data-pct="10" aria-pressed="false">10%</button><button data-pct="25" aria-pressed="true">25%</button><button data-pct="50" aria-pressed="false">50%</button><button data-pct="75" aria-pressed="false">75%</button></div>
+<div class="calc-out"><div><small>To card</small><b class="mono" id="sweepCard">—</b></div><div><small>Stays in run</small><b class="mono" id="sweepRun">—</b></div></div></div>
+<div class="panel-note">Illustrative only, from your entered profit. Nothing is moved here.</div></div></div>
+</div></div>
+
+<div class="tab-panel" data-panel="spend"><div class="split">
+<div><h3>Tap the win, not the wallet</h3><p class="copy">The card turns swept gains into everyday spending, with freeze control and honest status while issuance is pending partner approval.</p>
+<ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Freeze preview in the card theatre below</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Limits shown after partner approval</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No fake card number, no fake balance</li></ul>
+<p style="margin-top:34px"><a class="pill pill-black magnetic" href="/card">See the card</a></p></div>
+<div class="panel"><div><div class="phone-card"><div class="k">Card status</div><div class="big">Not issued</div><div class="sub">Scouting is live today, card follows approval</div>
+<div class="row"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span><div><b>Virtual card</b><small>After partner approval</small></div><span class="amt">Pending</span></div>
+<div class="row"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg></span><div><b>Freeze control</b><small>Preview below</small></div><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+<div class="row"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><div><b>Honest limits</b><small>Published when real</small></div><span class="amt">—</span></div></div>
+<div class="panel-note">No sample balance is shown as yours.</div></div></div>
+</div></div>
+</div></section>
+
+<section class="cine" id="settle"><div class="cine-grid">
+<div class="cine-photo"><img class="plx" loading="lazy" decoding="async" src="/assets/spend.webp" alt="Cinematic close view of spending by phone and card"><div id="notifs"></div></div>
+<div class="cine-copy rv"><div class="eyebrow">Settle up</div><h2>Wins land where life happens</h2><p>Scout in Telegram, sweep by rule, spend in the real world. The loop stays visible, from live token score to card status, with nothing dressed up as money it is not.</p>
+<div><a class="pill pill-white magnetic" href="https://t.me/tailscout_scout_bot" target="_blank" rel="noopener">Open the scout bot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div>
+</div></section>
+
+<section class="card-theatre" id="card"><div class="wrap"><div class="theatre-grid">
+<div class="theatre-copy rv"><div class="eyebrow" style="color:var(--green2)">The card theatre</div><h2>Black card. Green tail.</h2><p>Move your pointer across it. Flip it. Freeze it. This is the product moment, built like the card deserves, while the status stays honest: not issued yet.</p>
+<div class="control-row"><button class="toggle" id="flipBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>Flip card</button>
+<button class="toggle" id="freezeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><span id="freezeLabel">Freeze preview</span></button>
+<a class="pill pill-green magnetic" id="getCardBtn" href="/waitlist">Join card list</a></div>
+<p id="vibedStatus" role="status" style="margin-top:18px;color:#a9a9a1;font-size:14px;font-weight:600">Checking card issuing status…</p></div>
+<div class="card-stage rv rv-d1"><div class="bank-card" id="bankCard" aria-label="TailScout card preview, not issued">
+<div class="card-face"><div class="card-top"><div class="card-logo"><span>tailscout<b>.</b></span><small>CARDS</small></div><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg></div><div class="chip"></div>
+<div class="card-status"><div><small>Status</small><b id="cardStatus">Not issued yet</b></div><div class="visa">VISA</div></div><div class="frozen-veil"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg>Frozen preview</span></div></div>
+<div class="card-face card-back"><div class="card-top"><div class="card-logo"><span>tailscout<b>.</b></span><small>CARDS</small></div><div class="visa">VISA</div></div><div class="card-status"><div><small>Issuance</small><b>After partner approval</b></div><div><small>Limits</small><b>Published when real</b></div></div><div class="frozen-veil"><span>Frozen preview</span></div></div>
+</div><div class="card-shadow"></div></div>
+</div></div></section>
+
+<section class="plan" id="plans"><img class="bg plx" loading="lazy" decoding="async" src="/assets/sweep.webp" alt="Cinematic scene representing a sweep goal">
+<div class="plan-in rv"><h2>An orbit for every goal</h2><p class="sub">Pick a rhythm. The ring follows your calculator, not a made-up balance.</p>
+<div class="ring-widget"><svg class="ring" width="286" height="286" viewBox="0 0 286 286"><circle class="track" cx="143" cy="143" r="138"/><circle class="prog" id="ringProg" cx="143" cy="143" r="138" stroke-dasharray="867" stroke-dashoffset="650"/></svg>
+<div class="k" id="planK">Daily sweep</div><div class="amt mono" id="planAmt">—</div><div class="of" id="planOf">Enter profit above to model it</div></div>
+<div class="tabs dark" role="tablist" aria-label="Sweep plans">
+<button role="tab" aria-selected="true" data-plan="daily">Daily sweep</button><button role="tab" aria-selected="false" data-plan="weekly">Weekly sweep</button><button role="tab" aria-selected="false" data-plan="target">Target sweep</button></div>
+<p style="margin-top:30px"><a class="pill pill-white magnetic" href="/orbit">Model your sweep</a></p></div></section>
+
+<section id="products"><div class="wrap">
+<div class="sec-head rv"><div class="eyebrow">Three moves <i>· one loop</i></div><h2>Built like a product, not a pitch</h2><p>Live scouting today. Sweep rules you control. A card moment worth waiting for, with status stated plainly.</p></div>
+<div class="cards">
+<article class="pcard rv"><div class="ph"><img loading="lazy" decoding="async" src="/assets/scout.webp" alt="Scouting Solana tokens"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M12 12 19 5"/><path d="M20.2 15.5A9 9 0 1 1 18 5.2"/></svg>Live today</span></div><div class="bd"><h3>Scout</h3><p>Trending Solana tokens scored from real market data, with verdicts you can read in seconds.</p><div class="foot"><div class="price"><span id="prodTokens">—</span> tokens<small>scored in live feed</small></div><a class="arrow-btn" href="/dashboard" aria-label="Open live feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article>
+<article class="pcard rv rv-d1"><div class="ph"><img loading="lazy" decoding="async" src="/assets/sweep.webp" alt="Sweeping gains into a spend balance"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Your rule</span></div><div class="bd"><h3>Sweep</h3><p>Choose the slice before the trade runs. Bank the tail, leave the rest in motion.</p><div class="foot"><div class="price"><span id="prodPct">25%</span><small>calculator setting</small></div><a class="arrow-btn" href="/orbit" aria-label="Model a sweep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article>
+<article class="pcard rv rv-d2"><div class="ph"><img loading="lazy" decoding="async" src="/assets/hero.webp" alt="Woman holding the TailScout card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>After approval</span></div><div class="bd"><h3>Spend</h3><p>A black card for swept gains, freeze control included, limits published only when they are real.</p><div class="foot"><div class="price">Not issued<small>honest status</small></div><a class="arrow-btn" href="/card" aria-label="See card theatre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div></article>
+</div></div></section>
+
+<section class="dash" id="dashboard"><div class="wrap">
+<div class="dash-head rv"><div><div class="live-dot" id="feedStatus">Live feed loading</div><h2>The control room</h2><p>Real TailScout scores, real coin images, real prices. Search it, sort it, open the full report on TailScout.</p></div>
+<a class="pill pill-black magnetic" href="https://tailscout-tau.vercel.app/" target="_blank" rel="noopener">Open TailScout <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+<div class="dash-tools rv"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="feedSearch" placeholder="Search live tokens" aria-label="Search live tokens"></label>
+<div class="sorts" id="sorts"><button data-sort="score" aria-pressed="true">Score</button><button data-sort="change24" aria-pressed="false">24h</button><button data-sort="change1h" aria-pressed="false">1h</button><button data-sort="liquidityUsd" aria-pressed="false">Liquidity</button></div><div class="sorts"><button id="viewToggle" aria-pressed="false">List view</button><button id="eliteToggle" aria-pressed="false">Score 80+</button></div>
+<button class="refresh" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>Refresh</button></div>
+<div class="feed-grid" id="feedGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+<div style="text-align:center;margin-top:34px"><button class="pill pill-black" id="showMore">Show more live tokens</button></div><p class="dash-note" id="feedNote">Loading live data from TailScout. Scores are a screening aid, not financial advice.</p>
+</div></section>
+
+<section id="trust"><div class="wrap">
+<div class="sec-head rv"><div class="eyebrow">Trust, stated plainly</div><h2>No fake money theatre</h2><p>Premium design should never mean invented numbers. What is live is labelled live. What is pending is labelled pending.</p></div>
+<div class="trust-grid">
+<article class="trust rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Status</h3><p>Card not issued yet. No sample balance, card number or limit is presented as yours.</p></article>
+<article class="trust rv rv-d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M12 12 19 5"/><path d="M20.2 15.5A9 9 0 1 1 18 5.2"/></svg></div><h3>Live scouting</h3><p>Scores and prices refresh from the TailScout feed, with update time shown in the control room.</p></article>
+<article class="trust rv rv-d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Freeze control</h3><p>The freeze interaction is previewed here. Real controls ship with real issuance, not before.</p></article>
+<article class="trust rv rv-d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>Risk in plain words</h3><p>Every score carries a verdict and the reasons behind it, so the tail never looks safer than it is.</p></article>
+</div></div></section>
+
+<section class="wait" id="waitlist"><div class="wrap rv"><div class="eyebrow">Card list <i>· open</i></div><h2>Be first when the card lands</h2>
+<p>Scouting is live in Telegram today. Join with email and Telegram, and we will contact you when card access opens.</p>
+<div class="wait-card"><form id="waitForm" novalidate>
+<div class="wait-grid"><label>Email address<input id="waitEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></label>
+<label>Telegram username <span style="text-transform:none;letter-spacing:0;color:#888">preferred</span><input id="waitTelegram" type="text" autocomplete="username" placeholder="@yourusername"></label></div>
+<input class="hp" id="waitCompany" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent"><input id="waitConsent" type="checkbox"><span>I agree TailScout can store these details and contact me about TailScout Cards. No spam, no sale of my data.</span></label>
+<div class="wait-actions"><button class="pill pill-black magnetic" id="waitSubmit" type="submit">Join the waitlist</button><a class="pill pill-ghost-d magnetic" href="https://t.me/tailscout_scout_bot" target="_blank" rel="noopener">Open Telegram bot</a></div>
+<div class="wait-status" id="waitStatus" role="status" aria-live="polite"></div></form></div>
+<p class="panel-note">Stored securely in TailScout's private waitlist database. Used only for card access updates.</p></div></section>
+
+<section class="faq" id="faq"><div class="wrap rv"><h2>FAQs</h2><div class="faq-list">
+<div class="faq-item"><button class="faq-q" aria-expanded="false">What is TailScout Cards?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>One loop for Solana traders: scout trending tokens with a plain score out of 100, sweep the tail of every win by rule, and spend the swept balance by card. Scouting is live today in <a href="https://t.me/tailscout_scout_bot" target="_blank" rel="noopener">Telegram</a>; the card itself is not issued yet.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">Is the data on this page real?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Yes. Token scores, prices, images, liquidity and volume come from the live TailScout feed and ticker. The sweep calculator only uses profit and percentage you enter. No balance is invented.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">How is a sweep different from selling?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Selling is a decision in the moment. A sweep is a rule set in advance, a percentage of every win, so the tail banks itself while the rest keeps running.</p></div></div>
+<div class="faq-item"><button class="faq-q" aria-expanded="false">When do limits and fees publish?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>After partner approval, when they are real. Until then this page says pending instead of dressing sample figures up as terms.</p></div></div>
+<div class="faq-item" id="legal-terms"><button class="faq-q" aria-expanded="false">Terms, privacy, fees and rewards<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="faq-a"><p>Card terms, privacy terms, fees and rewards terms publish with issuance and partner approval. Scouting scores are a screening aid, not financial advice. Waitlist email and Telegram details are stored in TailScout's private database and used only for card access updates.</p></div></div>
+</div></div></section>
+
+<footer><div class="wrap"><div class="foot-grid">
+<div class="foot-brand"><a class="logo" href="/" aria-label="tailscout. CARDS home"><span>tailscout<b>.</b></span><small>CARDS</small></a><p>Scout the tail. Sweep the win. Spend by card.</p>
+<div class="foot-social"><a href="https://t.me/tailscout_scout_bot" target="_blank" rel="noopener" aria-label="TailScout Telegram bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></a>
+<a href="https://t.me/tailscout" target="_blank" rel="noopener" aria-label="TailScout Telegram channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1" fill="currentColor"/></svg></a>
+<a href="https://x.com/gregory_festus" target="_blank" rel="noopener" aria-label="Sethman on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a></div></div>
+<div class="foot-col"><h4>Product</h4><a href="/orbit">Orbit</a><a href="/sweep">Sweep</a><a href="/card">Card theatre</a><a href="/plans">Plans</a><a href="/dashboard">Live feed</a></div>
+<div class="foot-col"><h4>TailScout</h4><a href="https://tailscout-tau.vercel.app/" target="_blank" rel="noopener">Scout website</a><a href="https://t.me/tailscout_scout_bot" target="_blank" rel="noopener">Telegram bot</a><a href="https://t.me/tailscout" target="_blank" rel="noopener">Telegram channel</a><a href="/waitlist">Card list</a></div>
+<div class="foot-col"><h4>Company</h4><a href="/trust">Trust</a><a href="/how-it-works">Three moves</a><a href="/faq">FAQ</a><a href="https://x.com/gregory_festus" target="_blank" rel="noopener">X</a></div>
+<div class="foot-col"><h4>Legal</h4><a href="/legal">Terms</a><a href="/legal">Privacy</a><a href="/legal">Fees</a><a href="/legal">Rewards terms</a></div>
+</div><div class="foot-base"><span>© 2026 TailScout Cards</span><a href="/">Back to top</a><a href="/dashboard">Live data</a><a href="/waitlist">Get the card</a></div>
+<p class="foot-legal">TailScout Cards is a design study. The card is not issued yet, limits and fees publish after partner approval, and no balance shown here is yours. Token scores are a screening aid, not financial advice. Live token data comes from TailScout.</p>
+</div></footer>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-bg" data-close></div><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Token detail"><button class="drawer-close" data-close aria-label="Close">×</button><div id="drawerBody"></div></aside></div><div class="toast" id="toast" role="status"></div><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TAU='https://tailscout-tau.vercel.app/?token=',FEED='/api/feed',TICKER='/api/ticker';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>{if(v==null||!isFinite(v))return'—';const a=Math.abs(v);if(a>=1e9)return'$'+(v/1e9).toFixed(2)+'B';if(a>=1e6)return'$'+(v/1e6).toFixed(2)+'M';if(a>=1e3)return'$'+(v/1e3).toFixed(1)+'K';return'$'+v.toLocaleString(undefined,{maximumFractionDigits:2})};
+const price=v=>{if(v==null||!isFinite(v))return'—';if(v>=1)return'$'+v.toFixed(3);if(v>=.01)return'$'+v.toFixed(4);return'$'+v.toPrecision(3)};
+const pct=v=>v==null||!isFinite(v)?'—':(v>0?'+':'')+Number(v).toFixed(1)+'%';
+const imgUrl=u=>u?'/api/image?url='+encodeURIComponent(u):'';const coin=(t,cls='')=>t.imageUrl?`<img class="${cls}" src="${esc(imgUrl(t.imageUrl))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'coin ${cls}\\'>${esc((t.symbol||'?').slice(0,2))}</span>'">`:`<span class="coin ${cls}">${esc((t.symbol||'?').slice(0,2))}</span>`;
+/* nav, progress, parallax */
+const nav=$('#nav'),heroImg=$('#heroImg');
+let scrollRaf=0;const plxImgs=$$('.plx');function onScroll(){scrollRaf=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#progress').style.transform=`scaleX(${h?y/h:0})`;nav.classList.toggle('scrolled',y>innerHeight*.72);
+ if(!reduced){if(y<innerHeight*1.25)heroImg.style.transform=`scale(1.04) translate3d(0,${y*.18}px,0)`;
+ plxImgs.forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)img.style.transform=`translate3d(0,${((r.top+r.height/2-innerHeight/2)*-.06)}px,0)`})}}
+addEventListener('scroll',()=>{if(!scrollRaf)scrollRaf=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+$('#burger').addEventListener('click',e=>{const open=nav.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open)});
+$$('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+/* clean path routing: /dashboard, /how-it-works, etc. (no # in URL) */
+const ROUTES={'/':'top','/orbit':'orbit','/how-it-works':'products','/sweep':'settle','/card':'card','/plans':'plans','/products':'products','/dashboard':'dashboard','/trust':'trust','/waitlist':'waitlist','/faq':'faq','/legal':'legal-terms'};
+const routePath=()=>{const p=location.pathname.replace(/\/+$/,'')||'/';return ROUTES[p]?p:'/'};
+function scrollToRoute(path,behavior='smooth'){const id=ROUTES[path]||'top';const el=document.getElementById(id);if(!el)return;
+ if(id==='top'){scrollTo({top:0,behavior});return}
+ const y=el.getBoundingClientRect().top+scrollY-(path==='/legal'?90:64);scrollTo({top:Math.max(0,y),behavior});
+ if(id==='legal-terms'&&!el.classList.contains('open'))el.querySelector('.faq-q')?.click();}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const url=new URL(a.href);if(url.origin!==location.origin||!(url.pathname in ROUTES))return;
+ e.preventDefault();nav.classList.remove('open');
+ if(url.pathname!==location.pathname)history.pushState({route:url.pathname},'',url.pathname);
+ scrollToRoute(url.pathname,reduced?'auto':'smooth');});
+addEventListener('popstate',()=>scrollToRoute(routePath(),reduced?'auto':'smooth'));
+if(location.hash){const id=location.hash.slice(1);const path=Object.keys(ROUTES).find(k=>ROUTES[k]===id);if(path)history.replaceState({route:path},'',path)}
+requestAnimationFrame(()=>{const p=routePath();if(p!=='/'){setTimeout(()=>scrollToRoute(p,'auto'),60);addEventListener('load',()=>setTimeout(()=>scrollToRoute(routePath(),'auto'),80),{once:true})}});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.13});
+$$('.rv').forEach(el=>io.observe(el));
+/* magnetic */
+if(matchMedia('(pointer:fine)').matches&&!reduced)$$('.magnetic').forEach(el=>{let r=null,mraf=0;el.addEventListener('pointerenter',()=>r=el.getBoundingClientRect());el.addEventListener('pointermove',e=>{if(!r)r=el.getBoundingClientRect();const x=e.clientX,y=e.clientY;if(!mraf)mraf=requestAnimationFrame(()=>{mraf=0;el.style.transform=`translate3d(${(x-r.left-r.width/2)*.14}px,${(y-r.top-r.height/2)*.22-3}px,0)`})});el.addEventListener('pointerleave',()=>{r=null;el.style.transform=''})});
+/* tabs */
+$$('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===btn));$$('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===btn.dataset.tab))}));
+/* calculator + plan */
+let sweepPct=25,planMode='daily';
+function calc(){const raw=parseFloat($('#profitInput').value),valid=isFinite(raw)&&raw>0;$('#sweepPct').textContent=sweepPct+'%';$('#prodPct').textContent=sweepPct+'%';
+ $('#sweepCard').textContent=valid?money(raw*sweepPct/100):'—';$('#sweepRun').textContent=valid?money(raw*(100-sweepPct)/100):'—';
+ const mult={daily:1,weekly:7,target:4}[planMode],label={daily:'Daily sweep',weekly:'Weekly sweep',target:'Target sweep'}[planMode];
+ $('#planK').textContent=label;$('#planAmt').textContent=valid?money(raw*sweepPct/100*mult):'—';
+ $('#planOf').textContent=valid?`modelled from ${money(raw)} profit at ${sweepPct}%`:'Enter profit above to model it';
+ $('#ringProg').style.strokeDashoffset=valid?String(867*(1-Math.min(1,sweepPct/100))):'650'}
+$('#profitInput').addEventListener('input',calc);
+$('#sweepRange').addEventListener('input',e=>{sweepPct=+e.target.value;$$('#sweepSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pct===sweepPct));calc()});
+$$('#sweepSeg button').forEach(b=>b.addEventListener('click',()=>{sweepPct=+b.dataset.pct;$('#sweepRange').value=sweepPct;$$('#sweepSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
+$$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{planMode=b.dataset.plan;$$('[data-plan]').forEach(x=>x.setAttribute('aria-selected',x===b));calc()}));calc();
+/* card theatre */
+const card=$('#bankCard');
+if(matchMedia('(pointer:fine)').matches&&!reduced){card.addEventListener('pointermove',e=>{if(card.classList.contains('flipped'))return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ card.style.transform=`rotateX(${(0.5-y)*17}deg) rotateY(${(x-0.5)*22}deg) translateY(-5px)`;card.style.setProperty('--gx',x*100+'%');card.style.setProperty('--gy',y*100+'%')});
+ card.addEventListener('pointerleave',()=>card.style.transform='')}
+$('#flipBtn').addEventListener('click',e=>{const f=card.classList.toggle('flipped');e.currentTarget.setAttribute('aria-pressed',f);if(!f)card.style.transform=''});
+$('#freezeBtn').addEventListener('click',e=>{const f=card.classList.toggle('frozen');e.currentTarget.setAttribute('aria-pressed',f);$('#freezeLabel').textContent=f?'Unfreeze preview':'Freeze preview';$('#cardStatus').textContent=f?'Frozen preview':'Not issued yet'});
+/* vibed issuing status: honest state from our server, key never in browser.
+   Not configured (or any failure) keeps Get card on the existing waitlist. */
+(async()=>{const line=$('#vibedStatus'),btn=$('#getCardBtn');if(!line)return;
+ try{const r=await fetch('/api/vibed-status',{cache:'no-store'});const d=await r.json();
+  if(d.mode==='sandbox'){line.textContent='Card issuing: Sandbox ready. Test cards only, no real money, public access still joins the list.'}
+  else if(d.mode==='live'&&d.liveEnabled){line.textContent='Card issuing: live. Join the list and we will contact you with access.'}
+  else if(d.mode==='live'){line.textContent='Card issuing: live key set, issuing locked for now. Join the list.'}
+  else{line.textContent='Card issuing: Awaiting Vibed key. Join the list and we will contact you when it opens.'}
+ }catch{line.textContent='Card issuing: Awaiting Vibed key. Join the list and we will contact you when it opens.'}
+ if(btn)btn.href='/waitlist'})();
+/* faq */
+$$('.faq-item').forEach(item=>{const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');q.addEventListener('click',()=>{const open=item.classList.toggle('open');q.setAttribute('aria-expanded',open);a.style.maxHeight=open?a.scrollHeight+'px':'0'})});
+/* waitlist */
+$('#waitForm').addEventListener('submit',async e=>{e.preventDefault();
+ const email=$('#waitEmail').value.trim(),telegram=$('#waitTelegram').value.trim(),consent=$('#waitConsent').checked;
+ const status=$('#waitStatus'),btn=$('#waitSubmit');
+ const show=(msg,error=false)=>{status.textContent=msg;status.className='wait-status show'+(error?' error':'')};
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){show('Enter a valid email address.',true);$('#waitEmail').focus();return}
+ const tg=telegram.replace(/^@/,'').replace(/^https?:\/\/t\.me\//i,'').replace(/\/$/,'');
+ if(tg&&!/^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(tg)){show('Telegram username should be 5 to 32 letters, numbers or underscores.',true);$('#waitTelegram').focus();return}
+ if(!consent){show('Please confirm we can contact you about TailScout Cards.',true);$('#waitConsent').focus();return}
+ btn.disabled=true;btn.textContent='Joining…';show('Saving your place…');
+ try{
+  const r=await fetch('https://tailscout-bot.vercel.app/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({email,telegram:tg,consent,company:$('#waitCompany').value})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.ok)throw new Error(d.message||'The waitlist is temporarily unavailable. Please try again shortly.');
+  const place=d.position?` You are #${d.position} on the list.`:'';
+  const ref=d.reference?` Reference ${d.reference}.`:'';
+  const mail=d.emailStatus==='sent'?' Confirmation email sent, check your inbox.':
+       d.emailStatus==='failed'?' Your place is saved, but the confirmation email could not be sent yet.':
+       d.emailStatus==='not_configured'?' Your place is saved. Confirmation email is not live yet.':'';
+  show((d.status==='already_registered'?`You are already on the waitlist.${place}${ref}`:
+       d.status==='updated'?`Your waitlist details are updated.${place}${ref}`:
+       `You are on the waitlist.${place}${ref} Scouting is live in Telegram today.`)+mail);
+  btn.textContent=d.status==='already_registered'?'Already registered':'Registered';
+ }catch(err){show(err.message||'Could not save your place. Please try again.',true);btn.disabled=false;btn.textContent='Try again'}
+});
+/* live data */
+let feedTokens=[],sortKey='score',orbitTokens=[],orbitAngle=-.65,orbitPaused=false;
+async function getJSON(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+function countUp(el,target,suffix=''){if(!isFinite(target)){el.textContent='—';return}if(reduced){el.textContent=target+suffix;return}
+ const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e)+suffix;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function renderTicker(tokens){const half=tokens.slice(0,36).map(t=>`<a class="tk" href="${TAU}${encodeURIComponent(t.tokenAddress||'')}" target="_blank" rel="noopener">${coin(t)}<span>${esc(t.symbol)}</span><span class="px mono">${price(t.priceUsd)}</span><span class="${t.change24>=0?'up':'dn'} mono">${pct(t.change24)}</span></a>`).join('');
+ $('#tickerTrack').innerHTML=half+half}
+function renderOrbit(tokens){orbitTokens=tokens.slice(0,5);$('#orbitChips').innerHTML=orbitTokens.map(t=>`<a class="orbit-chip" href="${TAU}${encodeURIComponent(t.tokenAddress||'')}" target="_blank" rel="noopener" aria-label="${esc(t.symbol)} on TailScout"><span class="face">${t.imageUrl?`<img src="${esc(imgUrl(t.imageUrl))}" alt="" onerror="this.remove()">`:esc((t.symbol||'?').slice(0,2))}</span><span class="tag">${esc(t.symbol)} <span class="mono">${price(t.priceUsd)}</span><span class="${t.change24>=0?'up':'dn'} mono">${pct(t.change24)}</span></span></a>`).join('');
+ $$('.orbit-chip').forEach(ch=>{ch.addEventListener('pointerenter',()=>orbitPaused=true);ch.addEventListener('pointerleave',()=>orbitPaused=false);ch.addEventListener('focus',()=>orbitPaused=true);ch.addEventListener('blur',()=>orbitPaused=false)})}
+let orbitVisible=true,orbitW=0,orbitH=0;const orbitStageEl=$('#orbitStage');
+new IntersectionObserver(es=>es.forEach(e=>orbitVisible=e.isIntersecting),{rootMargin:'120px'}).observe(orbitStageEl);
+function orbitFrame(){const chips=$$('.orbit-chip');
+ if(orbitVisible&&chips.length){if(!orbitW){orbitW=orbitStageEl.clientWidth;orbitH=orbitStageEl.clientHeight}chips.forEach((ch,i)=>{const a=orbitAngle+i*(Math.PI*2/chips.length),x=orbitW/2+Math.cos(a)*orbitW*.39,y=orbitH/2+Math.sin(a)*orbitH*.35,depth=(Math.sin(a)+1)/2;
+  ch.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${.78+depth*.34})`;ch.style.opacity=String(.72+depth*.28);ch.style.zIndex=depth>.5?8:2})}
+ if(orbitVisible&&!orbitPaused&&!reduced)orbitAngle+=.0042;requestAnimationFrame(orbitFrame)}
+addEventListener('resize',()=>{orbitW=0},{passive:true});requestAnimationFrame(orbitFrame);
+function renderNotifs(tokens){$('#notifs').innerHTML=tokens.slice(0,2).map((t,i)=>`<a class="notif notif-${i+1}" href="${TAU}${encodeURIComponent(t.tokenAddress||'')}" target="_blank" rel="noopener">${t.imageUrl?`<img src="${esc(imgUrl(t.imageUrl))}" alt="" onerror="this.outerHTML='<span class=\\'av\\'>${esc((t.symbol||'?').slice(0,2))}</span>'">`:`<span class="av">${esc((t.symbol||'?').slice(0,2))}</span>`}<span><b>${esc(t.symbol)} scouted live</b><small>Score ${esc(t.score??'—')}/100 · ${esc(t.verdict||'Open report')}</small></span><span class="amt ${t.change24>=0?'up':'dn'} mono">${pct(t.change24)}</span></a>`).join('')}
+function renderScout(tokens){const top=[...tokens].sort((a,b)=>(b.score||0)-(a.score||0));$('#scoutBig').textContent=top[0]?top[0].score+'/100':'—';
+ $('#scoutSub').textContent=top[0]?`${top[0].symbol} · ${top[0].verdict||'Top live score'}`:'No live tokens returned';
+ $('#scoutRows').innerHTML=top.slice(0,3).map(t=>`<a class="row" href="${TAU}${encodeURIComponent(t.tokenAddress||'')}" target="_blank" rel="noopener">${t.imageUrl?`<img src="${esc(imgUrl(t.imageUrl))}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'av\\'>${esc((t.symbol||'?').slice(0,2))}</span>'">`:`<span class="av">${esc((t.symbol||'?').slice(0,2))}</span>`}<span><b>${esc(t.symbol)}</b><small>${esc(t.tokenName||t.name||'Solana token')}</small></span><span class="amt mono">${price(t.priceUsd)}<small class="${t.change24>=0?'up':'dn'}">${pct(t.change24)} 24h</small></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></a>`).join('')}
+function renderFeed(){const q=$('#feedSearch').value.trim().toLowerCase();let list=feedTokens.filter(t=>(!window.__elite||(t.score||0)>=80)&&(!q||`${t.symbol} ${t.tokenName||''} ${t.name||''}`.toLowerCase().includes(q)));
+ list=[...list].sort((a,b)=>(b[sortKey]??-Infinity)-(a[sortKey]??-Infinity)).slice(0,window.__showN||9);
+ if(!list.length){$('#feedGrid').innerHTML=`<div class="feed-state"><b>No live token matches that search</b>Clear the search or refresh the feed.</div>`;return}
+ $('#feedGrid').innerHTML=list.map((t,i)=>`<article class="tcard" style="animation-delay:${i*65}ms"><div class="top">${coin(t)}<div><div class="sym">${esc(t.symbol)}</div><div class="nm">${esc(t.tokenName||t.name||'Solana token')}</div></div><div class="score"><b>${esc(t.score??'—')}</b><small>SCORE /100</small></div></div>
+ <div class="scorebar"><i data-w="${Math.max(0,Math.min(100,t.score||0))}"></i></div>
+ <div class="stats"><div><small>Price</small><b class="mono">${price(t.priceUsd)}</b></div><div><small>24h</small><b class="mono ${t.change24>=0?'up':'dn'}">${pct(t.change24)}</b></div><div><small>Liquidity</small><b class="mono">${money(t.liquidityUsd)}</b></div>
+ <div><small>Volume 24h</small><b class="mono">${money(t.volume24)}</b></div><div><small>FDV</small><b class="mono">${money(t.fdvUsd)}</b></div><div><small>1h</small><b class="mono ${t.change1h>=0?'up':'dn'}">${pct(t.change1h)}</b></div></div>
+ <div class="verdict">${esc(t.verdict||'Open the full report for the verdict.')}</div>
+ <a class="go" href="${TAU}${encodeURIComponent(t.tokenAddress||'')}" target="_blank" rel="noopener">Full scout report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></article>`).join('');
+ requestAnimationFrame(()=>$$('.scorebar i').forEach(i=>i.style.width=i.dataset.w+'%'));
+ $$('.tcard').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}))}
+function feedFallback(){$('#feedStatus').textContent='Feed unavailable';$('#scoutBig').textContent='—';$('#scoutSub').textContent='Live scores unavailable right now';$('#scoutRows').innerHTML='';
+ $('#scoutNote').textContent='The live feed did not answer. No invented tokens are shown.';
+ $('#feedGrid').innerHTML=`<div class="feed-state"><b>The live feed is not answering</b>Nothing fake is shown in its place.<br><br><button class="pill pill-black" onclick="loadAll()">Retry live feed</button></div>`;
+ $('#feedNote').textContent='Live feed unavailable. No invented figures are shown.'}
+function tickerFallback(){$('#tickerTrack').innerHTML=`<div class="ticker-fallback">Live ticker unavailable, no invented prices shown.<button onclick="loadAll()">Retry</button></div>`;$('#orbitChips').innerHTML='';$('#statTrend').textContent='—'}
+async function loadAll(){const btn=$('#refreshBtn');btn.classList.add('spin');
+ const [feed,ticker]=await Promise.allSettled([getJSON(FEED),getJSON(TICKER)]);btn.classList.remove('spin');
+ if(feed.status==='fulfilled'&&(feed.value.tokens||[]).length){feedTokens=feed.value.tokens;renderFeed();renderScout(feedTokens);renderNotifs([...feedTokens].sort((a,b)=>(b.score||0)-(a.score||0)));
+  countUp($('#statTokens'),feedTokens.length);countUp($('#statTop'),Math.max(...feedTokens.map(t=>t.score||0)),'/100');$('#prodTokens').textContent=feedTokens.length;
+  const when=feed.value.updatedAt?new Date(feed.value.updatedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+  $('#feedStatus').textContent='Live feed'+(when?' · updated '+when:'');$('#feedNote').textContent='Live data from TailScout'+(when?', updated '+when:'')+'. Scores are a screening aid, not financial advice.'}
+ else feedFallback();
+ const tk=ticker.status==='fulfilled'?(ticker.value.tokens||[]).filter(t=>t&&t.symbol):[];
+ if(tk.length){renderTicker(tk);const byAddr=new Map(feedTokens.map(t=>[t.tokenAddress,t]));renderOrbit(tk.map(t=>({...t,imageUrl:t.imageUrl||byAddr.get(t.tokenAddress)?.imageUrl,score:byAddr.get(t.tokenAddress)?.score})));countUp($('#statTrend'),tk.length)}
+ else if(feedTokens.length){renderTicker(feedTokens);renderOrbit(feedTokens);countUp($('#statTrend'),feedTokens.length)}
+ else tickerFallback()}
+$('#refreshBtn').addEventListener('click',loadAll);
+$('#feedSearch').addEventListener('input',renderFeed);
+$$('#sorts button').forEach(b=>b.addEventListener('click',()=>{sortKey=b.dataset.sort;$$('#sorts button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFeed()}));
+loadAll();setInterval(loadAll,60000);new IntersectionObserver(es=>es.forEach(e=>{const t=$('#tickerTrack');if(t)t.style.animationPlayState=e.isIntersecting?'':'paused'}),{rootMargin:'80px'}).observe($('.ticker'));
+
+/* FINAL interactions */
+(function(){
+ const drawer=document.getElementById('drawer'),body=document.getElementById('drawerBody'),toast=document.getElementById('toast');
+ let pins=[];try{pins=JSON.parse(localStorage.getItem('tsc-pins')||'[]')}catch(_){}
+ const savePins=()=>{try{localStorage.setItem('tsc-pins',JSON.stringify(pins))}catch(_){}};
+ const showToast=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),2600)};
+ window.__tscToast=showToast;
+ function openDrawer(t){
+   const pinned=pins.includes(t.tokenAddress);
+   body.innerHTML=`<div style="display:flex;gap:16px;align-items:center;margin-top:22px">${coin(t)}<div><div class="eyebrow">Live scout report</div><h3>${esc(t.symbol)}</h3><div style="color:var(--mut);font-weight:600">${esc(t.tokenName||t.name||'Solana token')}</div></div></div>
+   <div class="drawer-grid"><div><small>Score</small><b>${esc(t.score??'—')}/100</b></div><div><small>Price</small><b class="mono">${price(t.priceUsd)}</b></div><div><small>24h</small><b class="mono ${t.change24>=0?'up':'dn'}">${pct(t.change24)}</b></div><div><small>1h</small><b class="mono ${t.change1h>=0?'up':'dn'}">${pct(t.change1h)}</b></div><div><small>Liquidity</small><b class="mono">${money(t.liquidityUsd)}</b></div><div><small>Volume 24h</small><b class="mono">${money(t.volume24)}</b></div><div><small>FDV</small><b class="mono">${money(t.fdvUsd)}</b></div><div><small>Verdict</small><b style="font-size:16px">${esc(t.verdict||'Open report')}</b></div></div>
+   <p style="color:var(--mut);line-height:1.6;font-weight:540">Real live TailScout data. Scores are a screening aid, not financial advice. Sweep a slice of wins by rule, spend by card after issuance.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="pill pill-green" href="${TAU}${encodeURIComponent(t.tokenAddress||'')}" target="_blank" rel="noopener">Full report on TailScout</a><button class="pinbtn" id="drawerPin" aria-pressed="${pinned}">${pinned?'Pinned to watchlist':'Pin to watchlist'}</button><button class="pinbtn" id="copyMint">Copy mint</button></div>`;
+   drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+   body.querySelector('#drawerPin').onclick=e=>{togglePin(t);e.currentTarget.setAttribute('aria-pressed',pins.includes(t.tokenAddress));e.currentTarget.textContent=pins.includes(t.tokenAddress)?'Pinned to watchlist':'Pin to watchlist'};
+   body.querySelector('#copyMint').onclick=async()=>{try{await navigator.clipboard.writeText(t.tokenAddress||'');showToast('Mint copied')}catch(_){showToast('Copy unavailable')}};
+ }
+ function closeDrawer(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ drawer.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDrawer()});
+ addEventListener('keydown',e=>{
+   if(e.key==='Escape')closeDrawer();
+   if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();document.getElementById('dashboard').scrollIntoView({behavior:reduced?'auto':'smooth'});setTimeout(()=>$('#feedSearch').focus(),450)}
+ });
+ function togglePin(t){const i=pins.indexOf(t.tokenAddress);if(i>=0){pins.splice(i,1);showToast(t.symbol+' removed from watchlist')}else{pins.push(t.tokenAddress);showToast(t.symbol+' pinned to watchlist')}savePins();decorate()}
+ function decorate(){
+   $$('.tcard').forEach((c,i)=>{
+     const link=c.querySelector('.go');if(!link)return;
+     const mint=decodeURIComponent((link.href.split('token=')[1]||''));
+     const t=feedTokens.find(x=>x.tokenAddress===mint);if(!t)return;
+     c.style.cursor='pointer';c.setAttribute('tabindex','0');c.setAttribute('role','button');c.setAttribute('aria-label','Open '+t.symbol+' detail');
+     if(!c.dataset.bound){c.dataset.bound=1;
+       c.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openDrawer(t)});
+       c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDrawer(t)}});
+       const b=document.createElement('button');b.className='pinbtn';b.type='button';
+       b.onclick=e=>{e.stopPropagation();togglePin(t)};
+       link.after(b);
+     }
+     const b=c.querySelector('.pinbtn');if(b){b.setAttribute('aria-pressed',pins.includes(mint));b.textContent=pins.includes(mint)?'Pinned':'Pin to watchlist'}
+   });
+ }
+ new MutationObserver(()=>decorate()).observe($('#feedGrid'),{childList:true});
+ // scrollspy
+ const links=$$('.nav-links a');
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='/'+e.target.id||(e.target.id==='orbit'&&a.getAttribute('href')==='/orbit')))}}),{rootMargin:'-40% 0px -55% 0px'});
+ ['orbit','card','plans','dashboard','faq'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+ // search hint
+ const search=$('#feedSearch');if(search&&!search.dataset.hint){search.dataset.hint=1;search.placeholder='Search live tokens  ( / )'}
+const sm=document.getElementById('showMore');if(sm)sm.onclick=()=>{window.__showN=(window.__showN||9)+9;renderFeed();if(window.__showN>=75)sm.textContent='Showing top live tokens'};
+const vt=document.getElementById('viewToggle');if(vt)vt.onclick=()=>{const g=$('#feedGrid');const on=g.classList.toggle('list');vt.setAttribute('aria-pressed',on);vt.textContent=on?'Grid view':'List view'};const et=document.getElementById('eliteToggle');if(et)et.onclick=()=>{window.__elite=!window.__elite;et.setAttribute('aria-pressed',window.__elite);renderFeed()};
+ decorate();
+})();
+</script></body></html>

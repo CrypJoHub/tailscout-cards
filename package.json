@@ -1,0 +1,1 @@
+{"name":"tailscout-cards","private":true,"scripts":{"test":"node --test tests/vibed.test.mjs"},"type":"module"}

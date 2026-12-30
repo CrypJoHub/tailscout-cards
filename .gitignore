@@ -1,0 +1,26 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Vercel local state
+.vercel
+
+# Dependencies / build output (none today, kept for safety)
+node_modules/
+dist/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local screenshots and design iterations
+*.png.bak
+index-pre-*.html
+*-desktop*.png
+*-mobile*.png
+screenshot*.png
